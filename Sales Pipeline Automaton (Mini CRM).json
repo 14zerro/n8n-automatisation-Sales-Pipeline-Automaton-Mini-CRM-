@@ -1,0 +1,928 @@
+{
+  "name": "Sales Pipeline Automaton (Mini CRM)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f1f3a0c8-b22a-412e-81a1-2a334b55c25e",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        -576
+      ],
+      "id": "3aa78d6d-97ed-4e7a-af1a-ed21603c0e16",
+      "name": "Webhook(whatsapp)",
+      "webhookId": "f1f3a0c8-b22a-412e-81a1-2a334b55c25e"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "65aedc45-0091-4988-9908-b2f866d69c36",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        -368
+      ],
+      "id": "a0037de5-6835-43b1-9902-c632f5b7be54",
+      "name": "Webhook(facebook)",
+      "webhookId": "65aedc45-0091-4988-9908-b2f866d69c36"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc",
+          "mode": "list",
+          "cachedResultName": "Sales Pipeline Automaton (Mini CRM)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1621813070,
+          "mode": "list",
+          "cachedResultName": "Feuille 2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit#gid=1621813070"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.name }}",
+            "phone": "={{ $json.phone }}",
+            "email": "={{ $json.email }}",
+            "source": "={{ $json.source }}",
+            "last_contact": "={{ $json.last_contact }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_contact",
+              "displayName": "last_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        -448
+      ],
+      "id": "25daa3d7-a966-4b6b-a795-e512f27fd32c",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAfS4z16F51dj8xz",
+          "name": "Google Sheets account 3"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        1072,
+        -448
+      ],
+      "id": "c65b8c96-d725-4a56-8147-9aaee6b812be",
+      "name": "Every Day at 10 AM"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc",
+          "mode": "list",
+          "cachedResultName": "Sales Pipeline Automaton (Mini CRM)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1621813070,
+          "mode": "list",
+          "cachedResultName": "order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit#gid=1621813070"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1248,
+        -448
+      ],
+      "id": "2f205d3b-1767-4110-996f-e8c3b1dcab25",
+      "name": "Get All Leads",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAfS4z16F51dj8xz",
+          "name": "Google Sheets account 3"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "lulu.luxe14@gmail.com",
+        "subject": "Clients with Empty Status",
+        "emailType": "text",
+        "message": "=Hello,\n\nThese clients still have empty status in Google Sheet:\nrow_namber:{{ $json.row_number }}\n\nPlease check and follow up with them.\n\nThanks.\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        -448
+      ],
+      "id": "60f0f913-c321-460b-bf33-591948c8852a",
+      "name": "Send a message",
+      "webhookId": "e368f1b9-7fa4-477b-85da-9db62f8bd800",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "EPMvzgaUsfxOj5Q5",
+          "name": "Gmail account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = items.map(i => i.json);\n\nconst emptyStatus = rows.filter(row => \n  !row.status || row.status.trim() === \"\"\n);\n\nreturn emptyStatus.map(row => ({\n  json: {\n    row_number: row.row_number\n  }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        -448
+      ],
+      "id": "dfd2ab5b-1bc7-4cd4-bbe0-699af36ccbfd",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "won",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "e4123ede-18fb-422a-a3fd-b133d391f5b1"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "If Won",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        272,
+        -80
+      ],
+      "id": "6f466bb6-8f0c-40c0-88e6-3596e7eb9a75"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "lose",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "0a793948-cbe6-4b21-918a-9ebb9c6b55ed"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "If Lose",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        272,
+        80
+      ],
+      "id": "7981cb2b-3b9c-44cc-b956-4b42e15b23bb"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc",
+          "mode": "list",
+          "cachedResultName": "Sales Pipeline Automaton (Mini CRM)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1401922861,
+          "mode": "list",
+          "cachedResultName": "won",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit#gid=1401922861"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.name }}",
+            "phone": "={{ $json.phone }}",
+            "email": "={{ $json.email }}",
+            "source": "={{ $json.source }}",
+            "last_contact": "={{ $json.last_contact }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_contact",
+              "displayName": "last_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "name": "Append row Won",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        -112
+      ],
+      "id": "6f39143f-3145-4d17-987a-a150b90f44a5",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAfS4z16F51dj8xz",
+          "name": "Google Sheets account 3"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc",
+          "mode": "list",
+          "cachedResultName": "Sales Pipeline Automaton (Mini CRM)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1621813070,
+          "mode": "list",
+          "cachedResultName": "order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit#gid=1621813070"
+        },
+        "options": {}
+      },
+      "name": "Get row(s) in sheet1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        0
+      ],
+      "id": "3898b754-942b-4d5b-a93f-bff1d7bd7722",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAfS4z16F51dj8xz",
+          "name": "Google Sheets account 3"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc",
+          "mode": "list",
+          "cachedResultName": "Sales Pipeline Automaton (Mini CRM)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1621813070,
+          "mode": "list",
+          "cachedResultName": "order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit#gid=1621813070"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1088,
+        -192
+      ],
+      "id": "ea85cfb3-795d-4b9d-99c2-909a5ebdd055",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAfS4z16F51dj8xz",
+          "name": "Google Sheets account 3"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nlet totalLeads = items.length;\nlet sourceCount = {};\n\n// جمع الداتا\nfor (const item of items) {\n  const status = item.json.status ? item.json.status.toLowerCase() : \"pending\";\n  const source = item.json.source || \"unknown\";\n\n  if (!sourceCount[source]) sourceCount[source] = { won: 0, lose: 0, total: 0 };\n  sourceCount[source].total++;\n  if (status === \"won\") sourceCount[source].won++;\n  if (status === \"lose\") sourceCount[source].lose++;\n}\n\n// Sources Performance (total + %)\nlet sourceStats = [];\nfor (const [src, data] of Object.entries(sourceCount)) {\n  sourceStats.push({\n    source: src,\n    total: data.total,\n    percent: ((data.total / totalLeads) * 100).toFixed(1)\n  });\n}\n\n// Stats par source بالنسبة للwon\nlet totalWon = Object.values(sourceCount).reduce((sum, s) => sum + s.won, 0);\nlet wonRanking = [];\nfor (const [src, data] of Object.entries(sourceCount)) {\n  if (data.won > 0) {\n    wonRanking.push({\n      source: src,\n      won: data.won,\n      wonPercent: ((data.won / totalWon) * 100).toFixed(1)\n    });\n  }\n}\nwonRanking.sort((a,b) => b.won - a.won);\n\n// Stats par source بالنسبة للlose\nlet totalLose = Object.values(sourceCount).reduce((sum, s) => sum + s.lose, 0);\nlet loseRanking = [];\nfor (const [src, data] of Object.entries(sourceCount)) {\n  if (data.lose > 0) {\n    loseRanking.push({\n      source: src,\n      lose: data.lose,\n      losePercent: ((data.lose / totalLose) * 100).toFixed(1)\n    });\n  }\n}\nloseRanking.sort((a,b) => b.lose - a.lose);\n\nreturn [{\n  json: {\n    totalLeads,\n    sourceStats,\n    totalWon,\n    totalLose,\n    wonRanking,\n    loseRanking\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        -192
+      ],
+      "id": "f2cf7455-97a0-4d94-bdc9-669b894853fe",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc",
+          "mode": "list",
+          "cachedResultName": "Sales Pipeline Automaton (Mini CRM)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1076260055,
+          "mode": "list",
+          "cachedResultName": "lose",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tahMXlnkJ0vrl2nnHRid4zPpYi-WD8GF_GRblyx9Wqc/edit#gid=1076260055"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.name }}",
+            "phone": "={{ $json.phone }}",
+            "email": "={{ $json.email }}",
+            "source": "={{ $json.source }}",
+            "last_contact": "={{ $json.last_contact }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_contact",
+              "displayName": "last_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "name": "Append row Lose",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        64
+      ],
+      "id": "2770c56d-3a41-4d5f-a21d-4f7d6cc9d388",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAfS4z16F51dj8xz",
+          "name": "Google Sheets account 3"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        912,
+        -192
+      ],
+      "id": "174f7f6c-a55f-4f47-aec4-614c242684fe",
+      "name": "Rapport week"
+    },
+    {
+      "parameters": {
+        "sendTo": "lulu.luxe14@gmail.com",
+        "subject": " Weekly Sales Performance Report – Jan 25, 2026",
+        "message": "=<h2>📊 Sales Report</h2>\n\n<h3>1️⃣ Total Leads</h3>\n<p><strong>{{$json.totalLeads}}</strong></p>\n\n<h3>2️⃣ Sources Performance</h3>\n<table border=\"1\">\n<tr>\n<th>Source</th><th>Total</th><th>%</th>\n</tr>\n{{ $json.sourceStats.map(s => `\n<tr>\n<td>${s.source}</td>\n<td>${s.total}</td>\n<td>${s.percent}%</td>\n</tr>\n`).join('') }}\n</table>\n\n\n<h3>3️⃣ Won Ranking</h3>\n<table border=\"1\">\n<tr>\n<th>Rank</th><th>Source</th><th>Won</th><th>% of Total Won</th>\n</tr>\n{{ $json.wonRanking.map((s,i) => `\n<tr>\n<td>${i+1}</td>\n<td>${s.source}</td>\n<td>${s.won}</td>\n<td>${s.wonPercent}%</td>\n</tr>\n`).join('') }}\n</table>\n\n\n\n<h3>4️⃣ Lose Ranking</h3>\n<table border=\"1\">\n<tr>\n<th>Rank</th><th>Source</th><th>Lose</th><th>% of Total Lose</th>\n</tr>\n{{ $json.loseRanking.map((s,i) => `\n<tr>\n<td>${i+1}</td>\n<td>${s.source}</td>\n<td>${s.lose}</td>\n<td>${s.losePercent}%</td>\n</tr>\n`).join('') }}\n</table>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        -192
+      ],
+      "id": "c374560c-807d-47c9-a0d4-7ddb432b6433",
+      "name": "Rapport",
+      "webhookId": "430bf2bb-96e6-4bb5-b679-4ce49e79da9c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "EPMvzgaUsfxOj5Q5",
+          "name": "Gmail account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 100,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1296,
+        -192
+      ],
+      "id": "37392748-674c-4668-ba96-73f5b6b0dfc4",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        1504,
+        16
+      ],
+      "id": "3187dbdd-c798-4142-9e00-71354b15bbe0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const phone = $json.body.phone || '';\nconst cleanedPhone = phone.replace(/[^0-9+]/g, '');\nreturn [{\n    json: {\n        ...$json.body,\n        phone: cleanedPhone,\n        source: 'whatsapp',\n        last_contact: new Date().toISOString()\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -576
+      ],
+      "id": "b8a862af-c645-411c-8584-bf4036aa2e0e",
+      "name": "Normalize WhatsApp"
+    },
+    {
+      "parameters": {
+        "jsCode": "const phone = $json.body.phone || '';\nconst cleanedPhone = phone.replace(/[^0-9+]/g, '');\nreturn [{\n    json: {\n        ...$json.body,\n        phone: cleanedPhone,\n        source: 'facebook',\n        status: 'new',\n        last_contact: new Date().toISOString()\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        192,
+        -368
+      ],
+      "id": "c061ca52-94a0-4ddf-8f1c-d80f3a809578",
+      "name": "Normalize Facebook"
+    },
+    {
+      "parameters": {
+        "batchSize": 100,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        480,
+        -560
+      ],
+      "id": "8aa7820c-6efa-4142-ba55-d929df651696",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me1",
+      "typeVersion": 1,
+      "position": [
+        480,
+        -384
+      ],
+      "id": "df9fb364-74f5-4c6a-ad21-c27457cb145d"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook(whatsapp)": {
+      "main": [
+        [
+          {
+            "node": "Normalize WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook(facebook)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Day at 10 AM": {
+      "main": [
+        [
+          {
+            "node": "Get All Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Leads": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Won": {
+      "main": [
+        [
+          {
+            "node": "Append row Won",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Lose": {
+      "main": [
+        [
+          {
+            "node": "Append row Lose",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If Won",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If Lose",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Rapport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rapport week": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Facebook": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "27b566b3-d2d1-4433-9d9b-d5b45ab94752",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d74dcac3be17e8182cd1a70f645ab95a0b07d7ec9422e2e95a2417f4d25fc18a"
+  },
+  "id": "ZEr3nminAQTWhQJN",
+  "tags": []
+}
